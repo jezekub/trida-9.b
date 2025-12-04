@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <title>9.B – ZŠ Slunečná</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: #f5f5f5;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0077ff, #00bcd4);
+      color: #fff;
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    header h1 {
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 1rem;
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 1.5rem auto 3rem auto;
+      padding: 0 1rem;
+    }
+
+    section {
+      background: #fff;
+      margin-bottom: 1.5rem;
+      padding: 1.5rem;
+      border-radius: 0.75rem;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    }
+
+    section h2 {
+      margin-bottom: 0.75rem;
+      font-size: 1.4rem;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 0.25rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 2fr 1.5fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .hero img {
+      width: 100%;
+      border-radius: 0.75rem;
+      display: block;
+    }
+
+    .tag {
+      display: inline-block;
+      background: #e3f2fd;
+      color: #1565c0;
+      padding: 0.1rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+
+    ul {
+      padding-left: 1.2rem;
+    }
+
+    ul li {
+      margin-bottom: 0.4rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: #fafafa;
+      padding: 1rem;
+      border-radius: 0.75rem;
+      border: 1px solid #eee;
+    }
+
+    .card h3 {
+      margin-bottom: 0.4rem;
+      font-size: 1.1rem;
+    }
+
+    .card small {
+      color: #777;
+    }
+
+    .label {
+      display: inline-block;
+      background: #e8f5e9;
+      color: #2e7d32;
+      padding: 0.1rem 0.4rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.8rem;
+      font-size: 0.95rem;
+    }
+
+    th, td {
+      border: 1px solid #ddd;
+      padding: 0.5rem;
+      text-align: center;
+    }
+
+    th {
+      background: #e3f2fd;
+      font-weight: 600;
+    }
+
+    tbody tr:nth-child(even) {
+      background: #fafafa;
+    }
+
+    .note {
+      font-size: 0.85rem;
+      color: #555;
+      margin-top: 0.5rem;
+    }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .homework-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 0.8rem;
+    }
+
+    .homework-item {
+      background: #fafafa;
+      padding: 1rem;
+      border-radius: 0.75rem;
+      border-left: 4px solid #0077ff;
+    }
+
+    .homework-item h3 {
+      margin-bottom: 0.3rem;
+      font-size: 1.05rem;
+    }
+
+    .homework-meta {
+      font-size: 0.85rem;
+      color: #555;
+      margin-bottom: 0.4rem;
+    }
+
+    .homework-meta span {
+      display: inline-block;
+      margin-right: 0.6rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.85rem;
+      color: #777;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      header .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      nav {
+        margin-top: 0.5rem;
+      }
+
+      nav a {
+        margin-left: 0;
+        margin-right: 0.75rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="topbar">
+    <h1>9.B – ZŠ Slunečná</h1>
+    <nav>
+      <a href="#uvod">Úvod</a>
+      <a href="#aktuality">Aktuality</a>
+      <a href="#rozvrh">Rozvrh</a>
+      <a href="#domaci-ukoly">Domácí úlohy</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ÚVOD -->
+  <section id="uvod">
+    <span class="tag">Úvodní stránka</span>
+    <h2>Vítejte na stránkách třídy 9.B</h2>
+    <div class="hero">
+      <div>
+        <p>
+          Jsme třída <strong>9.B ZŠ Slunečná</strong>. Na těchto stránkách najdete
+          všechny důležité informace k dění ve třídě – aktuality, rozvrh hodin,
+          domácí úlohy a odkazy na studijní materiály.
+        </p>
+        <p style="margin-top: 0.5rem;">
+          Třídní učitelka: <strong>Mgr. Jana Nováková</strong>  
+          <br />Kontakt: <a href="mailto:jana.novakova@zsslunecna.cz">jana.novakova@zsslunecna.cz</a>
+        </p>
+        <ul style="margin-top: 0.8rem;">
+          <li>30 žáků – 15 dívek a 15 chlapců</li>
+          <li>Zaměření na jazyky a sport</li>
+          <li>Pravidelně se účastníme soutěží a projektových dnů</li>
+        </ul>
+      </div>
+      <div>
+        <img src="https://images.pexels.com/photos/1720186/pexels-photo-1720186.jpeg"
+             alt="Třída žáků v učebně" />
+      </div>
+    </div>
+  </section>
+
+  <!-- AKTUALITY -->
+  <section id="aktuality">
+    <span class="tag">Aktuality třídy</span>
+    <h2>Co je u nás nového</h2>
+
+    <div class="grid-2" style="margin-top: 0.8rem;">
+      <div class="card">
+        <h3>Projektový den – Kariéra</h3>
+        <small>Datum: 9. 12. 2025</small>
+        <p style="margin-top: 0.4rem;">
+          V úterý proběhne projektový den zaměřený na volbu povolání.
+          Žáci si vyzkouší práci v týmech, budou připravovat prezentace
+          různých profesí a naučí se, jak psát strukturovaný životopis.
+        </p>
+        <p class="note">
+          Připomínáme: přinést notebook nebo tablet (pokud máte)
+          a slušné oblečení na krátký „pohovor nanečisto“.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Lyžařský kurz – informace pro rodiče</h3>
+        <small>Datum: 15. 1.–20. 1. 2026</small>
+        <p style="margin-top: 0.4rem;">
+          V lednu nás čeká lyžařský kurz v Beskydech. Všichni žáci odevzdají
+          potvrzení od lékaře nejpozději do 10. 12. 2025. Podrobné informace,
+          seznam doporučených věcí a přihlášku najdete v dokumentech, které
+          byly rozdány žákům.
+        </p>
+        <p class="note">
+          Platbu je možné rozdělit do dvou splátek. V případě dotazů kontaktujte třídní učitelku.
+        </p>
+      </div>
+    </div>
+
+    <div style="margin-top: 1.5rem;">
+      <div class="label">Video z poslední třídní akce</div>
+      <p style="margin-top: 0.4rem;">
+        Podívejte se na krátké video z našeho sportovního dne, kde jste mohli
+        vidět soutěže v atletice, fotbale i netradičních týmových hrách.
+      </p>
+      <div class="video-wrapper">
+        <!-- Můžeš vyměnit za jiné školní / vzdělávací video -->
+        <iframe
+          src="https://www.youtube.com/embed/1W6vR2A3TBo"
+          title="Sportovní den – ukázkové video"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROZVRH -->
+  <section id="rozvrh">
+    <span class="tag">Rozvrh</span>
+    <h2>Rozvrh hodin – 9.B</h2>
+
+    <p>
+      Níže je uveden přehledný rozvrh hodin pro školní rok 2025/2026.
+      Případné změny (záskoky, přesuny hodin) budou vždy uvedeny v sekci
+      <strong>Aktuality</strong> a v systému Bakaláři.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Hodina</th>
+          <th>Pondělí</th>
+          <th>Úterý</th>
+          <th>Středa</th>
+          <th>Čtvrtek</th>
+          <th>Pátek</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1. (8:00–8:45)</td>
+          <td>Český jazyk</td>
+          <td>Matematika</td>
+          <td>Anglický jazyk</td>
+          <td>Fyzika</td>
+          <td>Dějepis</td>
+        </tr>
+        <tr>
+          <td>2. (8:55–9:40)</td>
+          <td>Matematika</td>
+          <td>Anglický jazyk</td>
+          <td>Český jazyk</td>
+          <td>Matematika</td>
+          <td>Zeměpis</td>
+        </tr>
+        <tr>
+          <td>3. (10:00–10:45)</td>
+          <td>Anglický jazyk</td>
+          <td>Fyzika</td>
+          <td>Biologie</td>
+          <td>Dějepis</td>
+          <td>Výchova k občanství</td>
+        </tr>
+        <tr>
+          <td>4. (10:55–11:40)</td>
+          <td>Biologie</td>
+          <td>Informatika</td>
+          <td>Matematika</td>
+          <td>Český jazyk</td>
+          <td>Třídnická hodina</td>
+        </tr>
+        <tr>
+          <td>5. (11:50–12:35)</td>
+          <td>Tělesná výchova</td>
+          <td>Výtvarná výchova</td>
+          <td>Tělesná výchova</td>
+          <td>Hudební výchova</td>
+          <td>Volitelný předmět</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="note">
+      Třídnické hodiny probíhají každý pátek v 5. vyučovací hodině –
+      řešíme organizační záležitosti, klima třídy a připravujeme se na přijímací zkoušky.
+    </p>
+  </section>
+
+  <!-- DOMÁCÍ ÚLOHY -->
+  <section id="domaci-ukoly">
+    <span class="tag">Domácí úlohy</span>
+    <h2>Aktuální domácí úlohy</h2>
+
+    <p>
+      Zde najdete přehled domácích úkolů na tento a příští týden.
+      Po splnění úkolu si žáci mohou úkol v notýsku nebo v Bakalářích odškrtnout.
+    </p>
+
+    <div class="homework-list">
+      <div class="homework-item">
+        <h3>Český jazyk – sloh</h3>
+        <div class="homework-meta">
+          <span><strong>Termín:</strong> 11. 12. 2025</span>
+          <span><strong>Předmět:</strong> ČJ</span>
+        </div>
+        <p>
+          Napište vypravování na téma <em>„Nezapomenutelný zážitek z prázdnin“</em>
+          v rozsahu 1–1,5 strany. Zaměřte se na přímou řeč a popis pocitů.
+        </p>
+      </div>
+
+      <div class="homework-item">
+        <h3>Matematika – rovnice</h3>
+        <div class="homework-meta">
+          <span><strong>Termín:</strong> 9. 12. 2025</span>
+          <span><strong>Předmět:</strong> M</span>
+        </div>
+        <p>
+          Doplňte cvičení 5–10 na straně 67 v pracovním sešitě (lineární rovnice).
+          Připomeňte si postup řešení a kontrolujte výsledek dosazením do rovnice.
+        </p>
+      </div>
+
+      <div class="homework-item">
+        <h3>Anglický jazyk – slovní zásoba</h3>
+        <div class="homework-meta">
+          <span><strong>Termín:</strong> 10. 12. 2025</span>
+          <span><strong>Předmět:</strong> AJ</span>
+        </div>
+        <p>
+          Naučte se slovíčka z lekce 5 (str. 52–53 – „Jobs and future plans“).
+          Připravte si 5 vět o tom, čím byste chtěli být v budoucnu.
+        </p>
+      </div>
+
+      <div class="homework-item">
+        <h3>Dějepis – příprava na test</h3>
+        <div class="homework-meta">
+          <span><strong>Termín testu:</strong> 12. 12. 2025</span>
+          <span><strong>Předmět:</strong> D</span>
+        </div>
+        <p>
+          Opakujte si období první světové války: příčiny, průběh, důsledky,
+          život lidí v zázemí. V testu budou i mapové otázky.
+        </p>
+      </div>
+    </div>
+
+    <p class="note">
+      Pokud žák onemocní, úkoly budou vždy doplněny na těchto stránkách
+      a v systému Bakaláři – prosíme rodiče, aby žáky podpořili v průběžném doplňování učiva.
+    </p>
+  </section>
+</main>
+
+<footer>
+  &copy; 2025 – Třída 9.B, ZŠ Slunečná | Kontakt: 
+  <a href="mailto:info@zsslunecna.cz">info@zsslunecna.cz</a>
+</footer>
+
+</body>
+</html>
